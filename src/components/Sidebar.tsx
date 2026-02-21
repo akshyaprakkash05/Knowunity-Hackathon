@@ -1,15 +1,28 @@
 import { LayoutDashboard, BookOpen, Brain, MessageCircle, Smile, Users, Zap } from "lucide-react";
+import { useState } from "react";
 
 const navItems = [
-  { icon: LayoutDashboard, label: "Dashboard", active: true },
-  { icon: BookOpen, label: "Shared Board" },
-  { icon: Brain, label: "Quiz Arena" },
-  { icon: Smile, label: "Mood Tracker" },
-  { icon: MessageCircle, label: "Chat" },
-  { icon: Users, label: "Friends" },
+  { icon: LayoutDashboard, label: "Dashboard", section: "dashboard" },
+  { icon: BookOpen, label: "Shared Board", section: "shared-board" },
+  { icon: Brain, label: "Quiz Arena", section: "quiz-arena" },
+  { icon: Smile, label: "Mood Tracker", section: "mood-tracker" },
+  { icon: MessageCircle, label: "Chat", section: "chat" },
+  { icon: Users, label: "Friends", section: "friends" },
 ];
 
 const Sidebar = () => {
+  const [active, setActive] = useState("dashboard");
+
+  const handleNav = (section: string) => {
+    setActive(section);
+    if (section === "dashboard") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      const el = document.getElementById(section);
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
   return (
     <aside className="w-64 bg-card border-r border-border flex flex-col h-screen sticky top-0">
       <div className="p-6 flex items-center gap-3">
@@ -23,8 +36,9 @@ const Sidebar = () => {
         {navItems.map((item) => (
           <button
             key={item.label}
+            onClick={() => handleNav(item.section)}
             className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-              item.active
+              active === item.section
                 ? "bg-primary/10 text-primary"
                 : "text-muted-foreground hover:text-foreground hover:bg-secondary"
             }`}
