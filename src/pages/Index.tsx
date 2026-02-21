@@ -29,10 +29,10 @@ const Index = () => {
 
         {/* Dashboard Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div id="shared-board"><SharedBoard /></div>
-          <div id="quiz-arena"><QuizArena /></div>
-          <div id="mood-tracker"><MoodTracker /></div>
-          <div id="chat"><ChatBox /></div>
+          <SharedBoard />
+          <QuizArena />
+          <MoodTracker />
+          <ChatBox />
         </div>
 
         {/* Footer tagline */}
