@@ -1,12 +1,13 @@
 import { LayoutDashboard, BookOpen, Brain, MessageCircle, Smile, Users, Zap } from "lucide-react";
+import { NavLink } from "@/components/NavLink";
 
 const navItems = [
-  { icon: LayoutDashboard, label: "Dashboard", active: true },
-  { icon: BookOpen, label: "Shared Board" },
-  { icon: Brain, label: "Quiz Arena" },
-  { icon: Smile, label: "Mood Tracker" },
-  { icon: MessageCircle, label: "Chat" },
-  { icon: Users, label: "Friends" },
+  { icon: LayoutDashboard, label: "Dashboard", path: "/" },
+  { icon: BookOpen, label: "Shared Board", path: "/board" },
+  { icon: Brain, label: "Quiz Arena", path: "/quiz" },
+  { icon: Smile, label: "Mood Tracker", path: "/mood" },
+  { icon: MessageCircle, label: "Chat", path: "/chat" },
+  { icon: Users, label: "Friends", path: "/friends" },
 ];
 
 const Sidebar = () => {
@@ -21,17 +22,16 @@ const Sidebar = () => {
 
       <nav className="flex-1 px-3 space-y-1">
         {navItems.map((item) => (
-          <button
+          <NavLink
             key={item.label}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-              item.active
-                ? "bg-primary/10 text-primary"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-            }`}
+            to={item.path}
+            end={item.path === "/"}
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-muted-foreground hover:text-foreground hover:bg-secondary"
+            activeClassName="bg-primary/10 text-primary"
           >
             <item.icon className="w-4 h-4" />
             {item.label}
-          </button>
+          </NavLink>
         ))}
       </nav>
 
