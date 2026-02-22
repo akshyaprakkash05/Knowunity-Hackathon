@@ -57,7 +57,7 @@ const Index = () => {
         {/* Footer tagline */}
         <div className="mt-8 text-center">
           <p className="text-xs text-muted-foreground">
-            StudySync · No student studies alone ✨
+            Knowunity · No student studies alone ✨
           </p>
         </div>
       </main>
