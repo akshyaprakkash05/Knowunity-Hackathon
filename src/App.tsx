@@ -6,10 +6,12 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import BoardPage from "./pages/BoardPage";
 import QuizPage from "./pages/QuizPage";
+import QuizLobbyPage from "./pages/QuizLobbyPage";
 import MoodPage from "./pages/MoodPage";
 import ChatPage from "./pages/ChatPage";
 import FriendsPage from "./pages/FriendsPage";
 import StreaksPage from "./pages/StreaksPage";
+import PlannerPage from "./pages/PlannerPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -23,8 +25,10 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/board" element={<BoardPage />} />
+          <Route path="/quiz/lobby" element={<QuizLobbyPage />} />
           <Route path="/quiz" element={<QuizPage />} />
           <Route path="/streaks" element={<StreaksPage />} />
+          <Route path="/planner" element={<PlannerPage />} />
           <Route path="/mood" element={<MoodPage />} />
           <Route path="/chat" element={<ChatPage />} />
           <Route path="/friends" element={<FriendsPage />} />
