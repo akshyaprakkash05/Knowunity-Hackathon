@@ -28,8 +28,8 @@ const QuizArena = () => {
             <div
               key={av}
               className={`w-full aspect-square rounded-lg flex items-center justify-center text-xl cursor-pointer transition-all ${i === 0
-                  ? "bg-primary/15 border-2 border-primary scale-105"
-                  : "bg-secondary border border-border hover:border-primary/30"
+                ? "bg-primary/15 border-2 border-primary scale-105"
+                : "bg-secondary border border-border hover:border-primary/30"
                 }`}
             >
               {av}
