@@ -1,6 +1,7 @@
 import Sidebar from "@/components/Sidebar";
 import { Trophy, Zap, ChevronRight, Clock } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const questions = [
   { id: 1, subject: "Physics", chapter: "Chapter 3", question: "What is the SI unit of electric current?", options: ["Ampere", "Volt", "Ohm", "Watt"], correct: 0 },
@@ -11,11 +12,13 @@ const questions = [
 ];
 
 const QuizPage = () => {
+  const navigate = useNavigate();
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState(0);
   const [showResult, setShowResult] = useState(false);
+  const [streakUpdated, setStreakUpdated] = useState(false);
 
   const q = questions[current];
 
@@ -31,6 +34,15 @@ const QuizPage = () => {
       setCurrent((c) => c + 1);
       setSelected(null);
     } else {
+      // Quiz complete — update streak
+      if (!streakUpdated) {
+        const prev = parseInt(localStorage.getItem("studysync-streak") || "0");
+        localStorage.setItem("studysync-streak", String(prev + 1));
+        const history = JSON.parse(localStorage.getItem("studysync-quiz-history") || "[]");
+        history.push({ date: new Date().toLocaleDateString(), score: `${score + (selected === q.correct ? 1 : 0)}/${questions.length}` });
+        localStorage.setItem("studysync-quiz-history", JSON.stringify(history));
+        setStreakUpdated(true);
+      }
       setShowResult(true);
     }
   };
@@ -41,6 +53,7 @@ const QuizPage = () => {
     setScore(0);
     setAnswered(0);
     setShowResult(false);
+    setStreakUpdated(false);
   };
 
   return (
@@ -71,7 +84,8 @@ const QuizPage = () => {
             </div>
             <h2 className="text-xl font-display font-bold text-foreground mb-2">Quiz Complete!</h2>
             <p className="text-muted-foreground mb-1">You scored</p>
-            <p className="text-4xl font-bold text-primary mb-6">{score}/{questions.length}</p>
+            <p className="text-4xl font-bold text-primary mb-2">{score}/{questions.length}</p>
+            <p className="text-sm text-warning mb-6">🔥 Streak updated!</p>
 
             <div className="flex items-center justify-center gap-6 mb-8">
               <div className="text-center">
@@ -87,13 +101,17 @@ const QuizPage = () => {
               </div>
             </div>
 
-            <button onClick={handleRestart} className="px-6 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity">
-              Play Again
-            </button>
+            <div className="flex items-center justify-center gap-3">
+              <button onClick={handleRestart} className="px-6 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity">
+                Play Again
+              </button>
+              <button onClick={() => navigate("/streaks")} className="px-6 py-2.5 rounded-lg bg-warning/10 border border-warning/20 text-warning text-sm font-medium hover:bg-warning/20 transition-colors">
+                View Streaks 🔥
+              </button>
+            </div>
           </div>
         ) : (
           <div className="max-w-2xl mx-auto">
-            {/* Progress bar */}
             <div className="w-full h-1.5 bg-secondary rounded-full mb-8">
               <div className="h-full bg-primary rounded-full transition-all" style={{ width: `${((current + 1) / questions.length) * 100}%` }} />
             </div>
@@ -133,7 +151,6 @@ const QuizPage = () => {
               </div>
             )}
 
-            {/* Score comparison */}
             <div className="mt-8 flex items-center justify-between bg-card rounded-xl border border-border p-4">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-xs font-bold text-primary">A</div>

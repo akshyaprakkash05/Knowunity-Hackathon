@@ -1,10 +1,11 @@
-import { LayoutDashboard, BookOpen, Brain, MessageCircle, Smile, Users, Zap } from "lucide-react";
+import { LayoutDashboard, BookOpen, Brain, MessageCircle, Smile, Users, Zap, Flame } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/" },
   { icon: BookOpen, label: "Shared Board", path: "/board" },
   { icon: Brain, label: "Quiz Arena", path: "/quiz" },
+  { icon: Flame, label: "Streaks", path: "/streaks" },
   { icon: Smile, label: "Mood Tracker", path: "/mood" },
   { icon: MessageCircle, label: "Chat", path: "/chat" },
   { icon: Users, label: "Friends", path: "/friends" },

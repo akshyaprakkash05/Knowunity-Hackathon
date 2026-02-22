@@ -9,6 +9,7 @@ import QuizPage from "./pages/QuizPage";
 import MoodPage from "./pages/MoodPage";
 import ChatPage from "./pages/ChatPage";
 import FriendsPage from "./pages/FriendsPage";
+import StreaksPage from "./pages/StreaksPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -23,6 +24,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/board" element={<BoardPage />} />
           <Route path="/quiz" element={<QuizPage />} />
+          <Route path="/streaks" element={<StreaksPage />} />
           <Route path="/mood" element={<MoodPage />} />
           <Route path="/chat" element={<ChatPage />} />
           <Route path="/friends" element={<FriendsPage />} />
